@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодний адвент</title>
+<link rel="stylesheet" href="game.css">
+<body>
+ <div id="preview-banner" hidden>Каркас · все дни открыты для просмотра · задания появятся на шаге 6</div>
+ <canvas id="snow" aria-hidden="true"></canvas>
+ 
+ <!-- ГЛАВНЫЙ ЭКРАН -->
+ <div id="home" class="page">
+   <header class="hero">
+     <div class="hero-text">
+       <p class="eyebrow">Новогодний адвент</p>
+       <h1 id="town-title"></h1>
+       <p class="tagline">Вернем городу Новый год</p>
+       <p class="story"></p>
+     </div>
+     <div class="hero-actions">
+       <span class="chip" id="date-chip"></span>
+       <button class="btn btn-ghost" id="btn-save" type="button">Сохранить прогресс</button>
+       <button class="btn btn-ghost btn-icon" id="btn-sound" type="button" aria-label="Звук" title="Звук">♪</button>
+     </div>
+   </header>
+   <div class="layout">
+     <section class="col-main">
+       <div class="card map-card">
+         <div class="map-viewport" id="map-viewport">
+           <div class="map-canvas" id="map-canvas">
+             <img id="map-img" src="assets/map.jpg" alt="Карта зимнего города" draggable="false">
+             <div id="markers"></div>
+           </div>
+           <div class="map-tools">
+             <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+             <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+           </div>
+           <div class="map-tip" id="map-tip"></div>
+         </div>
+         <div class="map-caption"><span>Выбери открывшееся здание на карте или день в календаре, чтобы вернуть слова и получить игрушку</span><span class="exam-tag" id="exam-tag"></span></div>
+       </div>
+       <div class="card cal-card">
+         <h2 class="h2">Календарь приключений</h2>
+         <div class="cal-grid" id="cal-grid"></div>
+         <p class="cal-note" id="cal-note"></p>
+       </div>
+     </section>
+     <aside class="col-side">
+       <div class="card side-card">
+         <h2 class="h2 mt">Наряжаем елку</h2>
+         <div class="progress-row"><span>Игрушек на ёлке</span><b id="prog-num">0</b></div>
+         <div class="bar"><i id="prog-bar"></i></div>
+         <div class="tree" id="tree">
+           <img class="tree-img" id="tree-img" src="assets/tree.png" alt="Ёлка города">
+           <div class="tree-slots" id="tree-slots"></div>
+         </div>
+         <p class="tree-cap" id="tree-cap"></p>
+         <div class="helper-card">
+           <div class="helper-photo"><img src="assets/helper.png" alt="Помощник"></div>
+           <div class="helper-say"><b id="helper-name"></b><p id="helper-say"></p></div>
+         </div>
+         <button class="btn btn-gold wide" id="btn-collection" type="button">Коллекция игрушек</button>
+         <p class="note">Новые здания открываются по одному в день по московскому времени. Прогресс хранится в этом браузере; чтобы перенести его на другое устройство, нажми «Сохранить прогресс».</p>
+       </div>
+     </aside>
+   </div>
+   <footer class="foot">Автор проекта — Марго Краюшкина</footer>
+ </div>
+ 
+ <!-- ЭКРАН ДНЯ -->
+ <div id="day" class="page" hidden>
+   <div class="day-bg" id="day-bg"></div>
+   <div class="day-shade"></div>
+   <button class="btn btn-ghost day-back" id="day-back" type="button">← На карту</button>
+   <div class="day-fox" id="day-fox"><div class="bubble" id="day-bubble"></div><img src="assets/helper.png" alt=""></div>
+   <section class="day-card" id="day-card" aria-live="polite"></section>
+ </div>
+ 
+ <!-- КОЛЛЕКЦИЯ -->
+ <div id="coll" class="page" hidden>
+   <div class="coll-inner">
+     <button class="btn btn-ghost" id="coll-back" type="button">← На карту</button>
+     <h2 class="h2 big">Коллекция игрушек</h2>
+     <p class="muted">Каждый пройденный день — новая игрушка на елку.</p>
+     <div class="coll-grid" id="coll-grid"></div>
+   </div>
+ </div>
+ 
+ <!-- МОДАЛКИ -->
+ <div class="modal" id="modal" hidden><div class="modal-box" id="modal-box"></div></div>
+ <script src="game-data.js"></script>
+ <script src="game.js"></script>
+</body>
+</html>
